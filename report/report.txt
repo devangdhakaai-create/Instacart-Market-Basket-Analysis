@@ -1,0 +1,181 @@
+Instacart Market Basket Analysis
+
+Industry-Level Data Analysis Report
+
+1. Business Context
+
+Instacart is an online grocery delivery platform where understanding customer purchasing behavior is critical for improving retention, cross-selling, and inventory planning.
+
+This project analyzes historical order and product-level transaction data to:
+
+Understand reorder behavior
+
+Identify high-demand departments and aisles
+
+Analyze basket composition and shopping patterns
+
+Support business decisions related to recommendations, promotions, and supply optimization
+
+2. Dataset Overview
+
+The analysis uses the Instacart Market Basket Analysis dataset consisting of multiple relational tables:
+
+Core Tables
+
+orders – customer order history, order timing, and frequency
+
+order_products_prior / train – products added to each order
+
+products – product metadata
+
+aisles – aisle categorization
+
+departments – department categorization
+
+Key Metrics
+
+Orders: Millions of historical orders
+
+Products: Thousands of unique grocery items
+
+Users: Large-scale repeat customer base
+
+Granularity: Transaction-level (order–product)
+
+This structure enables multi-table joins and realistic business analysis.
+
+3. Data Cleaning & Preparation
+
+Several real-world data quality issues were addressed:
+
+Key Steps
+
+Robust CSV ingestion using tolerant parsing to handle malformed rows
+
+Fixed text fields broken by unquoted commas (e.g., product and aisle names)
+
+Standardized column naming conventions
+
+Coerced join keys (order_id, product_id, aisle_id, department_id) to consistent numeric types
+
+Merged prior and train datasets into a unified transaction table
+
+Validated joins to prevent row duplication or loss
+
+Outcome
+
+A clean, transaction-level master dataset suitable for large-scale analysis.
+
+4. Feature Engineering
+
+Business-relevant features were engineered, including:
+
+Reorder flag – identifies repeat purchases
+
+Basket size – number of products per order
+
+User order count – customer lifecycle depth
+
+Order timing features – day of week and hour of day
+
+Department & aisle mappings – hierarchical product grouping
+
+These features enable behavioral and demand analysis.
+
+5. Analysis & Key Metrics
+Reorder Behavior
+
+A significant proportion of products are reordered
+
+Indicates strong habitual purchasing behavior
+
+Supports recommendation systems and subscription strategies
+
+Product Demand
+
+Demand is highly concentrated in a small subset of products
+
+Long-tail distribution across thousands of items
+
+Department & Aisle Insights
+
+Certain departments consistently dominate order volume
+
+Aisles show uneven demand, useful for inventory prioritization
+
+Basket Size Patterns
+
+Most orders contain a moderate number of items
+
+Very large baskets are rare but valuable customers
+
+Time-Based Patterns
+
+Orders cluster around specific hours of the day
+
+Predictable timing enables operational optimization
+
+6. Visualizations
+
+The following visuals were generated and saved:
+
+Top departments by order volume
+
+Top aisles by order volume
+
+Orders by hour of day
+
+Basket size distribution
+
+These visuals clearly communicate purchasing patterns to non-technical stakeholders.
+
+7. Business Insights & Conclusions
+Key Insights
+
+Reorder rate is high, confirming habitual buying behavior
+
+Demand concentration suggests strong candidates for promotions and recommendations
+
+Department-level dominance enables focused inventory planning
+
+Basket size stability indicates predictable customer behavior
+
+Time-of-day patterns support workforce and logistics optimization
+
+Business Impact
+
+This analysis can directly support:
+
+Recommendation engines
+
+Customer retention strategies
+
+Inventory and supply-chain planning
+
+Marketing campaign targeting
+
+8. Final Deliverables
+
+Cleaned master dataset (instacart_master.csv)
+
+KPI summary tables
+
+Business-ready visualizations
+
+Reproducible notebook with documented workflow
+
+Recruiter-ready GitHub repository
+
+9. Conclusion
+
+This project demonstrates industry-level data analysis skills, including:
+
+Handling messy real-world data
+
+Multi-table relational modeling
+
+Business-driven feature engineering
+
+Insight generation beyond basic EDA
+
+The analysis mirrors the expectations of real data analyst roles in e-commerce and retail analytics.
